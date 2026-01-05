@@ -1,0 +1,15 @@
+name: brother-paperless
+services:
+  brother-paperless:
+    container_name: brother-paperless
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: brother-paperless:latest
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - DEVICE_NAME=MFC-L2700DW
+      - DEVICE_MODEL=MFC-L2710DW
+      - DEVICE_NODE=Brother-MFC-L2700DW-eth
+
